@@ -1,6 +1,6 @@
 # mail_summariser - Project Status
 
-Last updated: 2026-10-31 03:44
+Last updated: 2026-12-09 16:55
 
 ## Purpose
 
@@ -13,6 +13,11 @@ mail_summariser is a local-first email situational-awareness system with:
 It supports a resettable sample mailbox for onboarding and testing, live IMAP/SMTP workflows, provider-backed summaries, and deterministic fallback summaries when providers are unavailable or return invalid output.
 
 ## Current state
+
+### Synthetic mail request contract (prototype)
+
+- `scripts/bridge_mail_fixture.py` provides a standalone, standard-library-only JSON request experiment over immutable fictional messages. It supports health, metadata-only search and unread listing, and explicit synthetic thread retrieval. Requests are size-capped and schema-checked; unsupported operations and live-source selectors fail closed. It does not import the backend, access accounts or applications, perform network calls, read real mail or implement a trusted bridge operation.
+- `tests/test_bridge_mail_fixture.py` passed 11 isolated standard-library tests in the development environment. The committed source and test blobs were checked against the tested bytes. Full project regression and native bridge/Outlook acceptance have not been run. No production runtime, account, permission or deployment changed. Any real-source integration requires a separately reviewed, authorised data-access and disclosure boundary; this prototype does not provide one. See `docs/SYNTHETIC_MAIL_REQUEST_CONTRACT.md`.
 
 ### Isolated onboarding first version (draft, 6 October 2026)
 
@@ -518,5 +523,5 @@ Run the manual personal acceptance test against the real MailMate IMAP accounts 
 - Triage is the browser's primary landing surface; the digest review and bulk-action panel live in the "Review & Act" tab, which a triage bucket summary opens with the job preloaded.
 - macOS app deployment, notarisation, and end-user distribution are paused. The active product surface is the browser client against the local backend; `macos-app/` is retained as source but not positioned as a current download target.
 ---
-Last updated: 2026-10-31 03:44
+Last updated: 2026-12-09 16:55
 
